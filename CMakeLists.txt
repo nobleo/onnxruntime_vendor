@@ -7,6 +7,14 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
+# Prefer a system-provided ONNX Runtime over the vendored binary.
+find_package(onnxruntime QUIET)
+if(onnxruntime_FOUND)
+  ament_export_dependencies(onnxruntime)
+  ament_package()
+  return()
+endif()
+
 # Handle the case in which ONNX Runtime should not be vendored, for example in
 # conda-forge/robostack where a recent enough onnxruntime package is available
 # in the distribution and there is no need to vendor it.
